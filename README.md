@@ -1,6 +1,6 @@
 # cimbar 파일 전송
 
-PC 화면에 cimbar(컬러 아이콘 코드) 애니메이션을 띄우고 안드로이드 카메라로 비춰 파일을 받는다.
+PC 화면에 [cimbar](https://github.com/sz3/cimbar)(컬러 아이콘 코드) 애니메이션을 띄우고 안드로이드 카메라로 비춰 파일을 받는다.
 <img width="1920" height="1008" alt="image" src="https://github.com/user-attachments/assets/51333601-93f6-439d-a30d-a92032131aae" />
 
 ## 사용
