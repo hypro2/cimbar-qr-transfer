@@ -59,3 +59,41 @@ cd android; $env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-
 ```
 
 APK 빌드에는 Android SDK(platform 35, NDK 27.2.12479018, CMake 3.22.1)와 `android/local.properties`의 `sdk.dir`이 필요하다.
+
+## 출처와 라이선스
+
+직접 작성한 코드는 [MIT](LICENSE)다. 아래에서 가져온 코드는 각자의 라이선스를 그대로 따른다.
+
+### 저장소에 들어 있는 코드
+
+| 출처 | 쓴 곳 | 라이선스 |
+|---|---|---|
+| [libcimbar](https://github.com/sz3/libcimbar) (sz3) | `android/app/src/main/cpp/libcimbar/` 디코더·인코더(일부만 가져오고 `GridConf.h`에 69 규격 추가), `cimbarsend.py`의 타일 비트맵 | [MPL 2.0](android/app/src/main/cpp/libcimbar/LICENSE) |
+| [cfc](https://github.com/sz3/cfc) (sz3) | `MultiThreadedDecoder.h` (필요한 만큼만 남겨 수정) | [MIT](android/app/src/main/cpp/LICENSE.cfc) |
+| [cfc](https://github.com/sz3/cfc) (sz3) | 스레드 풀 `android/app/src/main/cpp/concurrent/` | MPL 2.0 (파일 머리말) |
+
+libcimbar에 함께 들어 있는 라이브러리(`libcimbar/src/third_party_lib/`):
+
+| 라이브러리 | 저작권 | 라이선스 |
+|---|---|---|
+| [wirehair](android/app/src/main/cpp/libcimbar/src/third_party_lib/wirehair/LICENSE) | Christopher A. Taylor | BSD 3-Clause |
+| [zstd](android/app/src/main/cpp/libcimbar/src/third_party_lib/zstd/LICENSE) | Meta Platforms | BSD (GPL 2.0과 이중 라이선스 중 BSD 선택) |
+| [libcorrect](android/app/src/main/cpp/libcimbar/src/third_party_lib/libcorrect/LICENSE) | Brian Armstrong | BSD 3-Clause |
+| [libpopcnt](android/app/src/main/cpp/libcimbar/src/third_party_lib/libpopcnt/LICENSE) | Kim Walisch, Wojciech Muła | BSD 2-Clause |
+| [concurrentqueue](android/app/src/main/cpp/libcimbar/src/third_party_lib/concurrentqueue/LICENSE.md) | Cameron Desrochers | Simplified BSD |
+| [{fmt}](android/app/src/main/cpp/libcimbar/src/third_party_lib/fmt/LICENSE) | Victor Zverovich | MIT |
+| [stb](android/app/src/main/cpp/libcimbar/src/third_party_lib/stb/LICENSE) | Sean Barrett | MIT 또는 퍼블릭 도메인 |
+| [intx](android/app/src/main/cpp/libcimbar/src/third_party_lib/intx/LICENSE) | intx 저자들 | Apache 2.0 |
+| [base91](android/app/src/main/cpp/libcimbar/src/third_party_lib/base91/LICENSE) | r-lyeh | zlib |
+
+### 빌드할 때 받아 APK·exe에 함께 담기는 것
+
+| 대상 | 라이브러리 (라이선스) |
+|---|---|
+| APK | [OpenCV](https://github.com/opencv/opencv) (Apache 2.0), [AndroidX Activity·CameraX](https://developer.android.com/jetpack/androidx) (Apache 2.0), LLVM libc++ (Apache 2.0 with LLVM exception) |
+| exe | [Python](https://docs.python.org/3/license.html) (PSF), [Tcl/Tk](https://www.tcl-lang.org/software/tcltk/license.html) (Tcl/Tk License), [NumPy](https://github.com/numpy/numpy) (BSD 3-Clause), [python-zstandard](https://github.com/indygreg/python-zstandard) (BSD 3-Clause), [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) (MIT), [darkdetect](https://github.com/albertosottile/darkdetect) (BSD 3-Clause), [packaging](https://github.com/pypa/packaging) (Apache 2.0 또는 BSD), [PyInstaller](https://github.com/pyinstaller/pyinstaller) 부트로더 (GPL 2.0, 결과물 배포를 허용하는 예외 조항) |
+
+### 참고한 프로젝트
+
+- [cimbar](https://github.com/sz3/cimbar): 컬러 아이콘 코드 형식 (MIT, Copyright (c) 2020 Stephen Zimmerman).
+- [txqr](https://github.com/divan/txqr): 화면 애니메이션을 카메라로 받는 아이디어 참고, 코드는 쓰지 않음 (MIT, Copyright (c) 2019 Ivan Danyliuk).
