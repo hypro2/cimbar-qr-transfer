@@ -115,7 +115,10 @@ private:
 			if (!extract(darkened, img))
 				return 0;
 		}
-		const unsigned long bytes = _dec.decode_fountain(img, _writer, false, 2);  // 선명화 없음, 색 보정 2
+		unsigned long bytes = _dec.decode_fountain(img, _writer, false, 2);  // 선명화 없음, 색 보정 2
+		// 다 못 읽었으면 선명화해서 한 번 더 읽는다. 흐린 영상에서 조각이 더 나온다 (같은 조각은 한 번만 쌓인다)
+		if (bytes < cimbar::Config::fountain_chunks_per_frame() * cimbar::Config::fountain_chunk_size())
+			bytes = std::max<unsigned long>(bytes, _dec.decode_fountain(img, _writer, true, 2));
 		++decoded;
 		return bytes;
 	}

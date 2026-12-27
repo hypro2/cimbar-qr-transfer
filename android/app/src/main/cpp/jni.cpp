@@ -33,7 +33,7 @@ namespace {
 
 extern "C" {
 
-// 반환: 완성된 파일명(UTF-8 바이트) 또는 null. status[0]=진행률 %, status[1]=해독한 화면 수
+// 반환: 완성된 파일명(UTF-8 바이트) 또는 null. status[0]=진행률 %, status[1]=해독한 화면 수, status[2]=읽은 바이트
 JNIEXPORT jbyteArray JNICALL
 Java_app_cimbarrecv_MainActivity_decode(JNIEnv* env, jclass, jobject buffer, jint width, jint height,
                                         jint stride, jint rotation, jstring dir, jintArray status)
@@ -92,8 +92,12 @@ Java_app_cimbarrecv_MainActivity_decode(JNIEnv* env, jclass, jobject buffer, jin
 	if (idle > 60)
 		locked = -1;
 
-	jint values[] = {static_cast<jint>(best * 100), static_cast<jint>(MultiThreadedDecoder::decoded)};
-	env->SetIntArrayRegion(status, 0, 2, values);
+	unsigned long total = 0;
+	for (const auto& mode : seen)
+		for (unsigned long bytes : mode)
+			total += bytes;
+	jint values[] = {static_cast<jint>(best * 100), static_cast<jint>(MultiThreadedDecoder::decoded), static_cast<jint>(total)};
+	env->SetIntArrayRegion(status, 0, 3, values);
 
 	if (done.empty())
 		return nullptr;
